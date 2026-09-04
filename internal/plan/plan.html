@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Profile.Name}} — 4-week plan</title>
+<style>
+  :root { --bg:#fbfaf8; --fg:#1b1b1a; --mut:#6b6a67; --line:#e2e0dc; --hard:#b23a2e; --mod:#9a6b1f; --easy:#3a6b4a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16171a; --fg:#e9e8e4; --mut:#9c9a95; --line:#2c2e33; --hard:#e08074; --mod:#d9ab5c; --easy:#7fb894; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--mut); margin: 0 0 32px; }
+  h2 { font-size: 15px; margin: 32px 0 8px; display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h2 span { color: var(--mut); font-weight: 400; font-size: 13px; }
+  table { width:100%; border-collapse: collapse; }
+  td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.day { width: 96px; color: var(--mut); }
+  td.min { width: 64px; text-align: right; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .hard { color: var(--hard); } .moderate { color: var(--mod); } .easy { color: var(--easy); } .rest { color: var(--mut); }
+  .notes { color: var(--mut); font-size: 13px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top:1px solid var(--line); color: var(--mut); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{.Profile.Name}}</h1>
+  <p class="sub">
+    {{.Profile.Goal}} &middot; {{.Profile.WeeklyHours}} h/week available &middot;
+    starting from {{.Profile.CurrentWeeklyMinutes}} min/week
+  </p>
+
+  {{range .Weeks}}
+  <h2>Week {{.Number}} <span>{{.Minutes}} min</span></h2>
+  <table>
+    {{range .Sessions}}
+    <tr>
+      <td class="day">{{dayName .Day}}</td>
+      <td>
+        {{.Type}} <span class="tag {{.Intensity}}">{{.Intensity}}</span>
+        {{if .Notes}}<div class="notes">{{.Notes}}</div>{{end}}
+      </td>
+      <td class="min">{{if .Minutes}}{{.Minutes}}{{end}}</td>
+    </tr>
+    {{end}}
+  </table>
+  {{end}}
+
+  <footer>
+    Generated {{.Generated}} by
+    <a href="https://github.com/fairyhunter13/planner">planner</a>.
+    Passed every validation rule after {{.Repairs}} repair round(s).
+  </footer>
+</main>
+</body>
+</html>

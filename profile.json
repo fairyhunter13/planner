@@ -1,0 +1,8 @@
+{
+  "name": "Sample Athlete",
+  "age": 32,
+  "goal": "half marathon under 1:50",
+  "weeklyHours": 6,
+  "currentWeeklyMinutes": 210,
+  "injuries": ["left achilles tendinopathy, resolved 2025"]
+}
